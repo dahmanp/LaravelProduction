@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>Home Page</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/js/app.js'])
+    <!--<script src="https://cdn.tailwindcss.com"></script>-->
 </head>
 <body class="h-full">
 <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
@@ -36,16 +37,13 @@
                     </div>
                 </div>
                 <div class="hidden md:block">
-                    <div class="ml-6 flex items-center md:ml-6">
+                    <div class="ml-4 flex items-center md:ml-6">
                         @guest
                             <x-nav-link href="/login" :active="request()->is('login')">Login</x-nav-link>
                             <x-nav-link href="/register" :active="request()->is('register')">Register</x-nav-link>
                         @endguest
 
                         @auth
-                            <a href="/user/delete" class="ml-4 text-red-400 hover:text-red-300 font-semibold">
-                                Delete Account
-                            </a>
                             <form method="POST" action="/logout">
                                 @csrf
                                 <x-form-button>Log Out</x-form-button>
